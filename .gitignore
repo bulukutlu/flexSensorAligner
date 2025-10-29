@@ -1,0 +1,27 @@
+# Build artifacts
+/build/
+/geant4/build/
+
+# Object files and executables
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.user
+
+# OS
+.DS_Store
+
+# Generated data
+*.csv
+*.log
+
+# Python
+__pycache__/
+*.pyc

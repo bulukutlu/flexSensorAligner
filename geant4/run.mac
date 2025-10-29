@@ -1,0 +1,34 @@
+# Telescope simulation configuration
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+# Configure detector geometry
+# Set Z positions of detector layers (in mm)
+# Default: 0 25 50 75 100 125 150
+# /detector/setLayerPositions 0 25 50 75 100 125 150
+# ELSA Bent BabyMOSS Flat configuration
+/detector/setLayerPositions 0 25 50 100 150 175 200
+
+# Set thicknesses of detector layers (in micrometers)
+# Default: all layers are 50 um thick
+# Example: different thicknesses for each layer
+# /detector/setLayerThicknesses 50 50 50 50 50 50 50
+# Example: thicker DUT layer (layer 3)
+/detector/setLayerThicknesses 50 50 50 50 50 50 50
+
+# Example: make layer 2 a bent sensor with 50 mm radius and 30 mm arc length
+# Note: layer indices are zero-based in the code
+# /detector/setLayerBent 2 1
+# /detector/setLayerBendRadius 2 50 mm
+# /detector/setLayerArcLength 2 30 mm
+
+# Particle gun settings (common beam particles: e-, proton, )
+/gun/particle proton
+/gun/energy 15 GeV
+
+# Initialize geometry (must come after all detector configuration commands)
+/run/initialize
+
+# Run simulation
+/run/beamOn 10000

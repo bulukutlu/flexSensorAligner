@@ -1,0 +1,19 @@
+# Example macro that configures a bent layer and runs a short job
+/run/verbose 1
+/event/verbose 0
+/tracking/verbose 0
+
+# Set Z positions and thicknesses (mm and um respectively)
+/detector/setLayerPositions 0 25 50 100 150 175 200
+/detector/setLayerThicknesses 50 50 50 50 50 50 50
+
+# Make layer 2 bent and set its radius and arc length (indices zero-based)
+/detector/setLayerBent 3 1
+/detector/setLayerBendRadius 3 18 mm
+/detector/setLayerArcLength 3 20 mm
+
+# Initialize geometry (must come after configuration commands)
+/run/initialize
+
+# Run a small number of events to exercise the geometry
+/run/beamOn 10000
